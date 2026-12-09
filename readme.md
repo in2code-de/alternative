@@ -72,6 +72,8 @@ its own submodule, so installing one or more of them results in one common "AI" 
   The prompt prefix file can only be seen and changed by system maintainers.
 - Saving the settings requires the backend user to confirm the password (sudo mode, valid for all in2code AI
   extensions for 15 minutes). TYPO3 skips this confirmation in the Development context.
+  Backend users without a local password (e.g. single sign-on) can only save the settings if the authentication
+  extension handles the PSR-14 event `SudoModeVerifyEvent`.
 
 ## CLI commands
 
