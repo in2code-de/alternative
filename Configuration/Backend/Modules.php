@@ -21,7 +21,7 @@ return [
             'parent' => 'admin',
             'access' => 'user',
             'path' => '/module/in2code-ai',
-            'iconIdentifier' => 'actions-lightbulb-on',
+            'icon' => 'EXT:alternative/Resources/Public/Icons/ModuleAiV14.svg',
             'labels' => [
                 'title' => $languageFile . 'mainmodule.title',
             ],
@@ -34,14 +34,14 @@ return [
             'labels' => [
                 'title' => $languageFile . 'mainmodule.title',
             ],
-            'iconIdentifier' => 'actions-lightbulb-on',
+            'icon' => 'EXT:alternative/Resources/Public/Icons/ModuleGroupAiV13.svg',
             'position' => ['after' => 'file'],
         ],
     'in2code_ai_alternative' => [
         'parent' => 'in2code_ai',
         'access' => 'user',
         'path' => '/module/in2code-ai/alternative',
-        'icon' => 'EXT:alternative/Resources/Public/Icons/Extension.svg',
+        'icon' => 'EXT:alternative/Resources/Public/Icons/' . ($isTypo3Version14 ? 'ModuleV14.svg' : 'ModuleV13.svg'),
         'labels' => [
             'title' => $languageFile . 'module.title',
             'description' => $languageFile . 'module.description',
