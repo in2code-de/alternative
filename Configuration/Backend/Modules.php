@@ -2,6 +2,7 @@
 
 use In2code\Alternative\Controller\ModuleController;
 use In2code\Alternative\Controller\SettingsModuleController;
+use TYPO3\CMS\Backend\Security\SudoMode\Access\AccessLifetime;
 use TYPO3\CMS\Core\Information\Typo3Version;
 
 /**
@@ -52,6 +53,10 @@ return [
             'save' => [
                 'target' => SettingsModuleController::class . '::saveAction',
                 'methods' => ['POST'],
+                'sudoMode' => [
+                    'group' => 'in2code_ai',
+                    'lifetime' => AccessLifetime::medium,
+                ],
             ],
         ],
     ],

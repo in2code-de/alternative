@@ -70,6 +70,8 @@ its own submodule, so installing one or more of them results in one common "AI" 
 - Access is granted per backend user group: allow the module "AI" and the submodule of this extension. The API key and file/folder paths can only be seen
   and changed by administrators, the stored API key is never sent back to the browser.
   The prompt prefix file can only be seen and changed by system maintainers.
+- Saving the settings requires the backend user to confirm the password (sudo mode, valid for all in2code AI
+  extensions for 15 minutes). TYPO3 skips this confirmation in the Development context.
 
 ## CLI commands
 
