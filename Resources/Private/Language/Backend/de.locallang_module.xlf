@@ -48,8 +48,8 @@
 				<target state="translated">Thinking-Level</target>
 			</trans-unit>
 			<trans-unit id="setting.thinkingLevel.description">
-				<source>How much the model reasons before answering. Higher levels can improve quality but are slower and more expensive. Only supported by Gemini 3.x models.</source>
-				<target state="translated">Wie viel das Modell vor der Antwort „nachdenkt“. Höhere Stufen können die Qualität verbessern, sind aber langsamer und teurer. Nur von Gemini-3.x-Modellen unterstützt.</target>
+				<source>How much the model reasons before answering. Higher levels can improve quality but are slower and more expensive. Not sent to models older than Gemini 3, they use their own default.</source>
+				<target state="translated">Wie viel das Modell vor der Antwort „nachdenkt“. Höhere Stufen können die Qualität verbessern, sind aber langsamer und teurer. Wird nicht an Modelle vor Gemini 3 gesendet, diese nutzen ihre eigene Voreinstellung.</target>
 			</trans-unit>
 			<trans-unit id="setting.promptPrefix">
 				<source>Prompt prefix (system prompt)</source>

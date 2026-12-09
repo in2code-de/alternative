@@ -37,7 +37,7 @@
 				<source>Thinking level</source>
 			</trans-unit>
 			<trans-unit id="setting.thinkingLevel.description">
-				<source>How much the model reasons before answering. Higher levels can improve quality but are slower and more expensive. Only supported by Gemini 3.x models.</source>
+				<source>How much the model reasons before answering. Higher levels can improve quality but are slower and more expensive. Not sent to models older than Gemini 3, they use their own default.</source>
 			</trans-unit>
 			<trans-unit id="setting.promptPrefix">
 				<source>Prompt prefix (system prompt)</source>

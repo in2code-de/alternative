@@ -19,6 +19,9 @@ class ConfigurationUtility
     public const ENVIRONMENT_THINKING_LEVEL = 'ALTERNATIVE_GEMINI_THINKING_LEVEL';
     public const ENVIRONMENT_PROMPT_PREFIX = 'ALTERNATIVE_PROMPT_PREFIX';
 
+    private const PATTERN_MODEL_GENERATION = '~^gemini-(\d+)~';
+    private const MINIMUM_MODEL_GENERATION_WITH_THINKING_LEVEL = 3;
+
     public static function getConfigurationByKey(string $key): string
     {
         return GeneralUtility::makeInstance(SettingsDefinition::class)
@@ -45,6 +48,15 @@ class ConfigurationUtility
     public static function getThinkingLevel(): string
     {
         return self::getConfigurationByKey('thinkingLevel');
+    }
+
+    public static function isThinkingLevelSupported(): bool
+    {
+        $isSupported = true;
+        if (preg_match(self::PATTERN_MODEL_GENERATION, self::getModel(), $matches) === 1) {
+            $isSupported = (int)$matches[1] >= self::MINIMUM_MODEL_GENERATION_WITH_THINKING_LEVEL;
+        }
+        return $isSupported;
     }
 
     /**

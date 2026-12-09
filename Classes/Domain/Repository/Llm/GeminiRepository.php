@@ -61,12 +61,10 @@ class GeminiRepository extends AbstractRepository implements RepositoryInterface
                     ],
                 ],
             ],
-            'generationConfig' => [
-                'thinkingConfig' => [
-                    'thinkingLevel' => ConfigurationUtility::getThinkingLevel(),
-                ],
-            ],
         ];
+        if (ConfigurationUtility::isThinkingLevelSupported()) {
+            $payload['generationConfig']['thinkingConfig']['thinkingLevel'] = ConfigurationUtility::getThinkingLevel();
+        }
         $additionalOptions = [
             // Guzzle exceptions on 4xx/5xx truncate the response body that contains the actual API error
             'http_errors' => false,
