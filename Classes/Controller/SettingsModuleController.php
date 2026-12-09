@@ -6,6 +6,7 @@ namespace In2code\Alternative\Controller;
 
 use In2code\Alternative\Domain\Model\SettingAccess;
 use In2code\Alternative\Domain\Service\SettingsService;
+use In2code\Alternative\Utility\ConfigurationUtility;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Backend\Attribute\AsController;
@@ -39,6 +40,7 @@ class SettingsModuleController
         $view->assignMultiple([
             'settings' => $this->settingsService->getSettingsForView($this->getAccess()),
             'saveUri' => (string)$this->uriBuilder->buildUriFromRoute(self::MODULE_IDENTIFIER . '.save'),
+            'model' => ConfigurationUtility::getModel(),
         ]);
         return $view->renderResponse('SettingsModule/Index');
     }

@@ -12,7 +12,7 @@
 
     <form action="{saveUri}" method="post">
         <f:for each="{settings}" as="setting">
-            <f:render section="Setting" arguments="{setting: setting, ll: ll}" />
+            <f:render section="Setting" arguments="{setting: setting, ll: ll, model: model}" />
         </f:for>
         <button type="submit" class="btn btn-primary">
             <f:translate key="{ll}button.save" />
@@ -42,7 +42,7 @@
                 </div>
             </f:case>
             <f:case value="select">
-                <select class="form-select" id="setting-{setting.key}" name="settings[{setting.key}]" {f:if(condition: setting.lockedByEnvironment, then: 'disabled')}>
+                <select class="form-select" id="setting-{setting.key}" name="settings[{setting.key}]" {f:if(condition: '{setting.lockedByEnvironment} || {setting.unsupportedByModel}', then: 'disabled')}>
                     <option value=""><f:translate key="{ll}option.default" arguments="{0: setting.fallback}" /></option>
                     <f:for each="{setting.options}" as="option">
                         <option value="{option}" {f:if(condition: '{option} == {setting.value}', then: 'selected')}>{option}</option>
@@ -64,6 +64,11 @@
             <div class="form-check mt-2">
                 <input type="checkbox" class="form-check-input" id="empty-{setting.key}" name="emptyOverrides[{setting.key}]" value="1" {f:if(condition: setting.emptyOverride, then: 'checked')} {f:if(condition: setting.lockedByEnvironment, then: 'disabled')} />
                 <label class="form-check-label" for="empty-{setting.key}"><f:translate key="{ll}value.emptyOverride" /></label>
+            </div>
+        </f:if>
+        <f:if condition="{setting.unsupportedByModel}">
+            <div class="form-text text-warning">
+                <f:translate key="{ll}value.unsupportedByModel" arguments="{0: model}" />
             </div>
         </f:if>
         <f:if condition="{setting.lockedByEnvironment} && {setting.type} != 'password'">

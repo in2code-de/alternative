@@ -20,6 +20,18 @@ class SettingsDefinition
     }
 
     /**
+     * @return string[]
+     */
+    public function getKeysUnsupportedByModel(): array
+    {
+        $keys = [];
+        if (ConfigurationUtility::isThinkingLevelSupported() === false) {
+            $keys[] = 'thinkingLevel';
+        }
+        return $keys;
+    }
+
+    /**
      * @return Setting[]
      */
     public function getSettings(): array

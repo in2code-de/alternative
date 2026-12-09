@@ -31,6 +31,7 @@ class SettingsService
     public function getSettingsForView(SettingAccess $access): array
     {
         $moduleSettings = $this->settingsRepository->findAll();
+        $keysUnsupportedByModel = $this->settingsDefinition->getKeysUnsupportedByModel();
         $rows = [];
         foreach ($this->getAccessibleSettings($access) as $setting) {
             $moduleValue = isset($moduleSettings[$setting->key]) ? (string)$moduleSettings[$setting->key] : null;
@@ -43,6 +44,7 @@ class SettingsService
                 'options' => $setting->options,
                 'environmentVariable' => $setting->environmentVariable,
                 'lockedByEnvironment' => $setting->isLockedByEnvironment(),
+                'unsupportedByModel' => in_array($setting->key, $keysUnsupportedByModel, true),
                 'value' => $isPassword ? '' : (string)$moduleValue,
                 'fallback' => $isPassword || $isEmptyOverride
                     ? ''
