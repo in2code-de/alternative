@@ -40,8 +40,8 @@
 				<target state="translated">Gemini-Modell</target>
 			</trans-unit>
 			<trans-unit id="setting.geminiModel.description">
-				<source>Model identifier including method, e.g. gemini-3.5-flash-lite:generateContent</source>
-				<target state="translated">Modellbezeichnung inklusive Methode, z. B. gemini-3.5-flash-lite:generateContent</target>
+				<source>Models available for your API key, grouped by quality and price. If the list cannot be loaded, enter the model identifier including method, e.g. gemini-3.5-flash-lite:generateContent</source>
+				<target state="translated">Für Ihren API-Key verfügbare Modelle, gruppiert nach Qualität und Preis. Kann die Liste nicht geladen werden, die Modellbezeichnung inklusive Methode eintragen, z. B. gemini-3.5-flash-lite:generateContent</target>
 			</trans-unit>
 			<trans-unit id="setting.thinkingLevel">
 				<source>Thinking level</source>
@@ -162,6 +162,42 @@
 			<trans-unit id="source.none">
 				<source>Not configured yet.</source>
 				<target state="translated">Noch nicht konfiguriert.</target>
+			</trans-unit>
+			<trans-unit id="option.currentModel">
+				<source>Current: %s (not available in the list for this API key)</source>
+				<target state="translated">Aktuell: %s (für diesen API-Key nicht in der Liste)</target>
+			</trans-unit>
+			<trans-unit id="model.group.flashLite">
+				<source>Flash-Lite – fast and low-cost</source>
+				<target state="translated">Flash-Lite – schnell und günstig</target>
+			</trans-unit>
+			<trans-unit id="model.group.flash">
+				<source>Flash – balanced quality and price</source>
+				<target state="translated">Flash – ausgewogen in Qualität und Preis</target>
+			</trans-unit>
+			<trans-unit id="model.group.pro">
+				<source>Pro – highest quality, more expensive</source>
+				<target state="translated">Pro – höchste Qualität, teurer</target>
+			</trans-unit>
+			<trans-unit id="model.group.latest">
+				<source>Always the latest version (alias)</source>
+				<target state="translated">Immer die neueste Version (Alias)</target>
+			</trans-unit>
+			<trans-unit id="model.group.other">
+				<source>Other models</source>
+				<target state="translated">Weitere Modelle</target>
+			</trans-unit>
+			<trans-unit id="setting.promptPrefix.example">
+				<source>e.g. The images show our animal shelter. Describe animals by species and breed, avoid brand names.</source>
+				<target state="translated">z. B. Die Bilder zeigen unser Tierheim. Beschreibe Tiere mit Art und Rasse, vermeide Markennamen.</target>
+			</trans-unit>
+			<trans-unit id="setting.promptPrefixFile.example">
+				<source>e.g. EXT:my_sitepackage/Resources/Private/Prompts/alternative.txt</source>
+				<target state="translated">z. B. EXT:my_sitepackage/Resources/Private/Prompts/alternative.txt</target>
+			</trans-unit>
+			<trans-unit id="setting.limitToLanguages.example">
+				<source>e.g. 0,1</source>
+				<target state="translated">z. B. 0,1</target>
 			</trans-unit>
 			<trans-unit id="option.default">
 				<source>Default (%s)</source>

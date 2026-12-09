@@ -16,6 +16,7 @@ class ConfigurationUtility
     public const THINKING_LEVELS = ['minimal', 'low', 'medium', 'high'];
     public const ENVIRONMENT_API_KEY = 'GOOGLE_API_KEY';
     public const ENVIRONMENT_GEMINI_MODEL = 'GOOGLE_GEMINI_MODEL';
+    public const GENERATES_IMAGES = false;
     public const ENVIRONMENT_THINKING_LEVEL = 'ALTERNATIVE_GEMINI_THINKING_LEVEL';
     public const ENVIRONMENT_PROMPT_PREFIX = 'ALTERNATIVE_PROMPT_PREFIX';
 

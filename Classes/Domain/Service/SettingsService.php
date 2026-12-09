@@ -22,6 +22,7 @@ class SettingsService
     public function __construct(
         private readonly SettingsDefinition $settingsDefinition,
         private readonly SettingsRepository $settingsRepository,
+        private readonly ModelListService $modelListService,
     ) {
     }
 
@@ -38,10 +39,13 @@ class SettingsService
             $extensionConfigurationValue = ConfigurationUtility::getExtensionConfigurationByKey($setting->key);
             $isPassword = $setting->isPassword();
             $isEmptyOverride = $moduleValue === '';
+            $modelGroups = $this->getModelGroups($setting);
             $rows[] = [
                 'key' => $setting->key,
                 'type' => $setting->type,
                 'options' => $setting->options,
+                'modelGroups' => $modelGroups,
+                'valueInModelGroups' => $this->isInGroups((string)$moduleValue, $modelGroups),
                 'environmentVariable' => $setting->environmentVariable,
                 'lockedByEnvironment' => $setting->isLockedByEnvironment(),
                 'unsupportedByModel' => in_array($setting->key, $keysUnsupportedByModel, true),
@@ -140,6 +144,26 @@ class SettingsService
     protected function isEmptyOverridable(Setting $setting, string $extensionConfigurationValue): bool
     {
         return $setting->allowsEmptyValue() && $extensionConfigurationValue !== '';
+    }
+
+    /**
+     * @return array<string, array<string, string>>
+     */
+    protected function getModelGroups(Setting $setting): array
+    {
+        $modelGroups = [];
+        if ($setting->type === Setting::TYPE_MODEL && $setting->isLockedByEnvironment() === false) {
+            $modelGroups = $this->modelListService->getGroupedModels();
+        }
+        return $modelGroups;
+    }
+
+    /**
+     * @param array<string, array<string, string>> $groups
+     */
+    protected function isInGroups(string $value, array $groups): bool
+    {
+        return array_key_exists($value, array_merge(...array_values($groups)));
     }
 
     protected function getMaskedValue(string $value): string

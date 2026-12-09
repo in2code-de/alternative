@@ -31,13 +31,17 @@
 
 <f:section name="Setting">
     <f:variable name="disabled" value="{f:if(condition: '{setting.lockedByEnvironment} || {setting.unsupportedByModel}', then: 'disabled')}" />
+    <f:variable name="placeholder" value="{f:if(condition: setting.fallback, then: setting.fallback, else: '{f:translate(key: \'{ll}setting.{setting.key}.example\', default: \'\')}')}" />
+    <f:if condition="{setting.type} == 'label' && {setting.fallback}">
+        <f:variable name="placeholder" value="{f:translate(key: setting.fallback, default: setting.fallback)}" />
+    </f:if>
     <div class="form-group mb-4">
         <label class="form-label" for="setting-{setting.key}">
             <f:translate key="{ll}setting.{setting.key}" />
         </label>
         <f:switch expression="{setting.type}">
             <f:case value="textarea">
-                <textarea class="form-control" id="setting-{setting.key}" name="settings[{setting.key}]" rows="6" placeholder="{setting.fallback}" {disabled}>{setting.value}</textarea>
+                <textarea class="form-control" id="setting-{setting.key}" name="settings[{setting.key}]" rows="6" placeholder="{placeholder}" {disabled}>{setting.value}</textarea>
             </f:case>
             <f:case value="password">
                 <input type="password" class="form-control" id="setting-{setting.key}" name="settings[{setting.key}]" value="" autocomplete="new-password" placeholder="{setting.maskedValue}" {disabled} />
@@ -50,6 +54,28 @@
                 <div class="form-text">
                     <f:translate key="{ll}source.{setting.source}" arguments="{0: setting.environmentVariable}" />
                 </div>
+            </f:case>
+            <f:case value="model">
+                <f:if condition="{setting.modelGroups}">
+                    <f:then>
+                        <select class="form-select" id="setting-{setting.key}" name="settings[{setting.key}]" {disabled}>
+                            <option value=""><f:translate key="{ll}option.default" arguments="{0: setting.fallback}" /></option>
+                            <f:if condition="{setting.value} && {setting.valueInModelGroups} == 0">
+                                <option value="{setting.value}" selected><f:translate key="{ll}option.currentModel" arguments="{0: setting.value}" /></option>
+                            </f:if>
+                            <f:for each="{setting.modelGroups}" as="models" key="group">
+                                <optgroup label="{f:translate(key: '{ll}model.group.{group}')}">
+                                    <f:for each="{models}" as="label" key="model">
+                                        <option value="{model}" {f:if(condition: '{model} == {setting.value}', then: 'selected')}>{label}</option>
+                                    </f:for>
+                                </optgroup>
+                            </f:for>
+                        </select>
+                    </f:then>
+                    <f:else>
+                        <input type="text" class="form-control" id="setting-{setting.key}" name="settings[{setting.key}]" value="{setting.value}" placeholder="{placeholder}" {disabled} />
+                    </f:else>
+                </f:if>
             </f:case>
             <f:case value="select">
                 <select class="form-select" id="setting-{setting.key}" name="settings[{setting.key}]" {disabled}>
@@ -67,7 +93,7 @@
                 </select>
             </f:case>
             <f:defaultCase>
-                <input type="{f:if(condition: '{setting.type} == \'integer\'', then: 'number', else: 'text')}" min="{f:if(condition: '{setting.type} == \'integer\'', then: '1')}" class="form-control" id="setting-{setting.key}" name="settings[{setting.key}]" value="{setting.value}" placeholder="{setting.fallback}" {disabled} />
+                <input type="{f:if(condition: '{setting.type} == \'integer\'', then: 'number', else: 'text')}" min="{f:if(condition: '{setting.type} == \'integer\'', then: '1')}" class="form-control" id="setting-{setting.key}" name="settings[{setting.key}]" value="{setting.value}" placeholder="{placeholder}" {disabled} />
             </f:defaultCase>
         </f:switch>
         <f:if condition="{setting.emptyOverridable}">

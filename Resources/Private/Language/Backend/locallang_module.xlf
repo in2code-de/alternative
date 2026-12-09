@@ -31,7 +31,7 @@
 				<source>Gemini model</source>
 			</trans-unit>
 			<trans-unit id="setting.geminiModel.description">
-				<source>Model identifier including method, e.g. gemini-3.5-flash-lite:generateContent</source>
+				<source>Models available for your API key, grouped by quality and price. If the list cannot be loaded, enter the model identifier including method, e.g. gemini-3.5-flash-lite:generateContent</source>
 			</trans-unit>
 			<trans-unit id="setting.thinkingLevel">
 				<source>Thinking level</source>
@@ -122,6 +122,33 @@
 			</trans-unit>
 			<trans-unit id="source.none">
 				<source>Not configured yet.</source>
+			</trans-unit>
+			<trans-unit id="option.currentModel">
+				<source>Current: %s (not available in the list for this API key)</source>
+			</trans-unit>
+			<trans-unit id="model.group.flashLite">
+				<source>Flash-Lite – fast and low-cost</source>
+			</trans-unit>
+			<trans-unit id="model.group.flash">
+				<source>Flash – balanced quality and price</source>
+			</trans-unit>
+			<trans-unit id="model.group.pro">
+				<source>Pro – highest quality, more expensive</source>
+			</trans-unit>
+			<trans-unit id="model.group.latest">
+				<source>Always the latest version (alias)</source>
+			</trans-unit>
+			<trans-unit id="model.group.other">
+				<source>Other models</source>
+			</trans-unit>
+			<trans-unit id="setting.promptPrefix.example">
+				<source>e.g. The images show our animal shelter. Describe animals by species and breed, avoid brand names.</source>
+			</trans-unit>
+			<trans-unit id="setting.promptPrefixFile.example">
+				<source>e.g. EXT:my_sitepackage/Resources/Private/Prompts/alternative.txt</source>
+			</trans-unit>
+			<trans-unit id="setting.limitToLanguages.example">
+				<source>e.g. 0,1</source>
 			</trans-unit>
 			<trans-unit id="option.default">
 				<source>Default (%s)</source>
