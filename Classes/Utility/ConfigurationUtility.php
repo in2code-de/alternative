@@ -22,9 +22,11 @@ class ConfigurationUtility
     private const PATTERN_MODEL_GENERATION = '~^gemini-(\d+)~';
     private const MINIMUM_MODEL_GENERATION_WITH_THINKING_LEVEL = 3;
 
+    private static ?SettingsDefinition $settingsDefinition = null;
+
     public static function getConfigurationByKey(string $key): string
     {
-        return GeneralUtility::makeInstance(SettingsDefinition::class)
+        return self::getSettingsDefinition()
             ->getSettingByKey($key)
             ->resolveValue(self::getModuleSettingByKey($key), self::getExtensionConfigurationByKey($key));
     }
@@ -62,6 +64,12 @@ class ConfigurationUtility
             $isSupported = (int)$matches[1] >= self::MINIMUM_MODEL_GENERATION_WITH_THINKING_LEVEL;
         }
         return $isSupported;
+    }
+
+    protected static function getSettingsDefinition(): SettingsDefinition
+    {
+        self::$settingsDefinition ??= GeneralUtility::makeInstance(SettingsDefinition::class);
+        return self::$settingsDefinition;
     }
 
     /**

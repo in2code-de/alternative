@@ -13,6 +13,7 @@ use TYPO3\CMS\Core\Information\Typo3Version;
  * Keep this definition in sync with the other extensions.
  */
 $isTypo3Version14 = (new Typo3Version())->getMajorVersion() >= 14;
+$languageFile = 'LLL:EXT:alternative/Resources/Private/Language/Backend/locallang_module.xlf:';
 
 return [
     'in2code_ai' => $isTypo3Version14
@@ -22,7 +23,7 @@ return [
             'path' => '/module/in2code-ai',
             'iconIdentifier' => 'actions-lightbulb-on',
             'labels' => [
-                'title' => 'LLL:EXT:alternative/Resources/Private/Language/Backend/locallang_module.xlf:mainmodule.title',
+                'title' => $languageFile . 'mainmodule.title',
             ],
             'appearance' => [
                 'dependsOnSubmodules' => true,
@@ -31,7 +32,7 @@ return [
         ]
         : [
             'labels' => [
-                'title' => 'LLL:EXT:alternative/Resources/Private/Language/Backend/locallang_module.xlf:mainmodule.title',
+                'title' => $languageFile . 'mainmodule.title',
             ],
             'iconIdentifier' => 'actions-lightbulb-on',
             'position' => ['after' => 'file'],
@@ -42,9 +43,9 @@ return [
         'path' => '/module/in2code-ai/alternative',
         'icon' => 'EXT:alternative/Resources/Public/Icons/Extension.svg',
         'labels' => [
-            'title' => 'LLL:EXT:alternative/Resources/Private/Language/Backend/locallang_module.xlf:module.title',
-            'description' => 'LLL:EXT:alternative/Resources/Private/Language/Backend/locallang_module.xlf:module.description',
-            'shortDescription' => 'LLL:EXT:alternative/Resources/Private/Language/Backend/locallang_module.xlf:module.shortDescription',
+            'title' => $languageFile . 'module.title',
+            'description' => $languageFile . 'module.description',
+            'shortDescription' => $languageFile . 'module.shortDescription',
         ],
         'routes' => [
             '_default' => [

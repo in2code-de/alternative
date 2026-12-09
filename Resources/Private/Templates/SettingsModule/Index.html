@@ -21,16 +21,17 @@
 </f:section>
 
 <f:section name="Setting">
+    <f:variable name="disabled" value="{f:if(condition: '{setting.lockedByEnvironment} || {setting.unsupportedByModel}', then: 'disabled')}" />
     <div class="form-group mb-4">
         <label class="form-label" for="setting-{setting.key}">
             <f:translate key="{ll}setting.{setting.key}" />
         </label>
         <f:switch expression="{setting.type}">
             <f:case value="textarea">
-                <textarea class="form-control" id="setting-{setting.key}" name="settings[{setting.key}]" rows="6" placeholder="{setting.fallback}" {f:if(condition: setting.lockedByEnvironment, then: 'disabled')}>{setting.value}</textarea>
+                <textarea class="form-control" id="setting-{setting.key}" name="settings[{setting.key}]" rows="6" placeholder="{setting.fallback}" {disabled}>{setting.value}</textarea>
             </f:case>
             <f:case value="password">
-                <input type="password" class="form-control" id="setting-{setting.key}" name="settings[{setting.key}]" value="" autocomplete="new-password" placeholder="{setting.maskedValue}" {f:if(condition: setting.lockedByEnvironment, then: 'disabled')} />
+                <input type="password" class="form-control" id="setting-{setting.key}" name="settings[{setting.key}]" value="" autocomplete="new-password" placeholder="{setting.maskedValue}" {disabled} />
                 <f:if condition="{setting.source} == 'module'">
                     <div class="form-check mt-2">
                         <input type="checkbox" class="form-check-input" id="remove-{setting.key}" name="removeSecrets[{setting.key}]" value="1" />
@@ -42,7 +43,7 @@
                 </div>
             </f:case>
             <f:case value="select">
-                <select class="form-select" id="setting-{setting.key}" name="settings[{setting.key}]" {f:if(condition: '{setting.lockedByEnvironment} || {setting.unsupportedByModel}', then: 'disabled')}>
+                <select class="form-select" id="setting-{setting.key}" name="settings[{setting.key}]" {disabled}>
                     <option value=""><f:translate key="{ll}option.default" arguments="{0: setting.fallback}" /></option>
                     <f:for each="{setting.options}" as="option">
                         <option value="{option}" {f:if(condition: '{option} == {setting.value}', then: 'selected')}>{option}</option>
@@ -50,19 +51,19 @@
                 </select>
             </f:case>
             <f:case value="boolean">
-                <select class="form-select" id="setting-{setting.key}" name="settings[{setting.key}]" {f:if(condition: setting.lockedByEnvironment, then: 'disabled')}>
+                <select class="form-select" id="setting-{setting.key}" name="settings[{setting.key}]" {disabled}>
                     <option value=""><f:translate key="{ll}option.default" arguments="{0: '{f:translate(key: \'{ll}option.boolean.{setting.fallback}\')}'}" /></option>
                     <option value="1" {f:if(condition: '{setting.value} == 1', then: 'selected')}><f:translate key="{ll}option.boolean.1" /></option>
                     <option value="0" {f:if(condition: '{setting.value} == \'0\'', then: 'selected')}><f:translate key="{ll}option.boolean.0" /></option>
                 </select>
             </f:case>
             <f:defaultCase>
-                <input type="{f:if(condition: '{setting.type} == \'integer\'', then: 'number', else: 'text')}" min="{f:if(condition: '{setting.type} == \'integer\'', then: '1')}" class="form-control" id="setting-{setting.key}" name="settings[{setting.key}]" value="{setting.value}" placeholder="{setting.fallback}" {f:if(condition: setting.lockedByEnvironment, then: 'disabled')} />
+                <input type="{f:if(condition: '{setting.type} == \'integer\'', then: 'number', else: 'text')}" min="{f:if(condition: '{setting.type} == \'integer\'', then: '1')}" class="form-control" id="setting-{setting.key}" name="settings[{setting.key}]" value="{setting.value}" placeholder="{setting.fallback}" {disabled} />
             </f:defaultCase>
         </f:switch>
         <f:if condition="{setting.emptyOverridable}">
             <div class="form-check mt-2">
-                <input type="checkbox" class="form-check-input" id="empty-{setting.key}" name="emptyOverrides[{setting.key}]" value="1" {f:if(condition: setting.emptyOverride, then: 'checked')} {f:if(condition: setting.lockedByEnvironment, then: 'disabled')} />
+                <input type="checkbox" class="form-check-input" id="empty-{setting.key}" name="emptyOverrides[{setting.key}]" value="1" {f:if(condition: setting.emptyOverride, then: 'checked')} {disabled} />
                 <label class="form-check-label" for="empty-{setting.key}"><f:translate key="{ll}value.emptyOverride" /></label>
             </div>
         </f:if>

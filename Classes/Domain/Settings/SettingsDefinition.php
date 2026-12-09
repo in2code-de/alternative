@@ -10,13 +10,14 @@ use In2code\Alternative\Utility\ConfigurationUtility;
 
 class SettingsDefinition
 {
+    /**
+     * @var array<string, Setting>
+     */
+    private array $settings = [];
+
     public function getSettingByKey(string $key): Setting
     {
-        $settings = array_filter(
-            $this->getSettings(),
-            static fn(Setting $setting): bool => $setting->key === $key
-        );
-        return reset($settings) ?: new Setting($key);
+        return $this->getSettings()[$key] ?? new Setting($key);
     }
 
     /**
@@ -32,74 +33,85 @@ class SettingsDefinition
     }
 
     /**
-     * @return Setting[]
+     * @return array<string, Setting>
      */
     public function getSettings(): array
     {
+        if ($this->settings === []) {
+            $this->settings = $this->buildSettings();
+        }
+        return $this->settings;
+    }
+
+    /**
+     * @return array<string, Setting>
+     */
+    protected function buildSettings(): array
+    {
         return [
-            new Setting(
+            'apiKey' => new Setting(
                 key: 'apiKey',
                 type: Setting::TYPE_PASSWORD,
                 environmentVariable: ConfigurationUtility::ENVIRONMENT_API_KEY,
                 access: SettingAccess::Admin,
             ),
-            new Setting(
+            'geminiModel' => new Setting(
                 key: 'geminiModel',
                 type: Setting::TYPE_MODEL,
                 default: ConfigurationUtility::DEFAULT_GEMINI_MODEL,
                 environmentVariable: ConfigurationUtility::ENVIRONMENT_GEMINI_MODEL,
             ),
-            new Setting(
+            'thinkingLevel' => new Setting(
                 key: 'thinkingLevel',
                 type: Setting::TYPE_SELECT,
                 default: ConfigurationUtility::DEFAULT_THINKING_LEVEL,
                 options: ConfigurationUtility::THINKING_LEVELS,
                 environmentVariable: ConfigurationUtility::ENVIRONMENT_THINKING_LEVEL,
             ),
-            new Setting(
+            'promptPrefix' => new Setting(
                 key: 'promptPrefix',
                 type: Setting::TYPE_TEXTAREA,
                 environmentVariable: ConfigurationUtility::ENVIRONMENT_PROMPT_PREFIX,
             ),
-            new Setting(
+            'promptPrefixFile' => new Setting(
                 key: 'promptPrefixFile',
                 access: SettingAccess::SystemMaintainer,
             ),
-            new Setting(
+            'setAlternative' => new Setting(
                 key: 'setAlternative',
                 type: Setting::TYPE_BOOLEAN,
                 default: '1',
             ),
-            new Setting(
+            'setTitle' => new Setting(
                 key: 'setTitle',
                 type: Setting::TYPE_BOOLEAN,
                 default: '1',
             ),
-            new Setting(
+            'setDescription' => new Setting(
                 key: 'setDescription',
                 type: Setting::TYPE_BOOLEAN,
                 default: '1',
             ),
-            new Setting(
+            'showButtonInFileList' => new Setting(
                 key: 'showButtonInFileList',
                 type: Setting::TYPE_BOOLEAN,
                 default: '1',
             ),
-            new Setting(
+            'limitToLanguages' => new Setting(
                 key: 'limitToLanguages',
                 type: Setting::TYPE_INTEGER_LIST,
             ),
-            new Setting(
+            'maxLengthTitle' => new Setting(
                 key: 'maxLengthTitle',
                 type: Setting::TYPE_INTEGER,
                 default: '50',
             ),
-            new Setting(
+            'maxLengthAlternative' => new Setting(
                 key: 'maxLengthAlternative',
                 type: Setting::TYPE_INTEGER,
                 default: '125',
             ),
-            new Setting(
+            'maxLengthDescription' => new Setting(
                 key: 'maxLengthDescription',
                 type: Setting::TYPE_INTEGER,
                 default: '255',
