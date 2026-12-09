@@ -67,6 +67,9 @@ its own submodule, so installing one or more of them results in one common "AI" 
   `ALTERNATIVE_PROMPT_PREFIX`) always win - the related fields are shown as locked then. Invalid values in environment
   variables are ignored.
 - Order of precedence: environment variable > backend module > Extension Manager configuration > default value
+- `geminiModel` is chosen from a list of the models available for the API key, grouped by Flash-Lite, Flash and Pro.
+  The list is loaded from the Gemini API and cached for one day. Without API key or if the list cannot be loaded, the
+  model identifier can be entered as text.
 - `thinkingLevel` is only sent to Gemini 3 and newer models (and to model aliases like `gemini-flash-latest`). For older
   models the field is disabled in the module. Not every model supports every level (e.g. `minimal`), an unsupported
   level leads to an error message from the API.
