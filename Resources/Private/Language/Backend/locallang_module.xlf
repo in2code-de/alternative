@@ -105,6 +105,9 @@
 			<trans-unit id="value.emptyOverride">
 				<source>Keep empty instead of using the value from the extension configuration</source>
 			</trans-unit>
+			<trans-unit id="module.noSettings">
+				<source>There are no settings you are allowed to change. Settings that may cause costs can only be changed by administrators.</source>
+			</trans-unit>
 			<trans-unit id="value.unsupportedByModel">
 				<source>Not supported by the current model %s, this setting is ignored.</source>
 			</trans-unit>

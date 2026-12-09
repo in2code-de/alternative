@@ -10,14 +10,23 @@
     <h1><f:translate key="{ll}module.title" /></h1>
     <p class="text-body-secondary"><f:translate key="{ll}module.intro" /></p>
 
-    <form action="{saveUri}" method="post">
-        <f:for each="{settings}" as="setting">
-            <f:render section="Setting" arguments="{setting: setting, ll: ll, model: model}" />
-        </f:for>
-        <button type="submit" class="btn btn-primary">
-            <f:translate key="{ll}button.save" />
-        </button>
-    </form>
+    <f:if condition="{settings}">
+        <f:then>
+            <form action="{saveUri}" method="post">
+                <f:for each="{settings}" as="setting">
+                    <f:render section="Setting" arguments="{setting: setting, ll: ll, model: model}" />
+                </f:for>
+                <button type="submit" class="btn btn-primary">
+                    <f:translate key="{ll}button.save" />
+                </button>
+            </form>
+        </f:then>
+        <f:else>
+            <div class="callout callout-info">
+                <div class="callout-body"><f:translate key="{ll}module.noSettings" /></div>
+            </div>
+        </f:else>
+    </f:if>
 </f:section>
 
 <f:section name="Setting">

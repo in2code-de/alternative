@@ -60,6 +60,7 @@ class SettingsDefinition
                 type: Setting::TYPE_MODEL,
                 default: ConfigurationUtility::DEFAULT_GEMINI_MODEL,
                 environmentVariable: ConfigurationUtility::ENVIRONMENT_GEMINI_MODEL,
+                access: SettingAccess::Admin,
             ),
             'thinkingLevel' => new Setting(
                 key: 'thinkingLevel',
@@ -67,11 +68,13 @@ class SettingsDefinition
                 default: ConfigurationUtility::DEFAULT_THINKING_LEVEL,
                 options: ConfigurationUtility::THINKING_LEVELS,
                 environmentVariable: ConfigurationUtility::ENVIRONMENT_THINKING_LEVEL,
+                access: SettingAccess::Admin,
             ),
             'promptPrefix' => new Setting(
                 key: 'promptPrefix',
                 type: Setting::TYPE_TEXTAREA,
                 environmentVariable: ConfigurationUtility::ENVIRONMENT_PROMPT_PREFIX,
+                access: SettingAccess::Admin,
             ),
             'promptPrefixFile' => new Setting(
                 key: 'promptPrefixFile',
@@ -81,16 +84,19 @@ class SettingsDefinition
                 key: 'setAlternative',
                 type: Setting::TYPE_BOOLEAN,
                 default: '1',
+                access: SettingAccess::Admin,
             ),
             'setTitle' => new Setting(
                 key: 'setTitle',
                 type: Setting::TYPE_BOOLEAN,
                 default: '1',
+                access: SettingAccess::Admin,
             ),
             'setDescription' => new Setting(
                 key: 'setDescription',
                 type: Setting::TYPE_BOOLEAN,
                 default: '1',
+                access: SettingAccess::Admin,
             ),
             'showButtonInFileList' => new Setting(
                 key: 'showButtonInFileList',
@@ -100,21 +106,25 @@ class SettingsDefinition
             'limitToLanguages' => new Setting(
                 key: 'limitToLanguages',
                 type: Setting::TYPE_INTEGER_LIST,
+                access: SettingAccess::Admin,
             ),
             'maxLengthTitle' => new Setting(
                 key: 'maxLengthTitle',
                 type: Setting::TYPE_INTEGER,
                 default: '50',
+                access: SettingAccess::Admin,
             ),
             'maxLengthAlternative' => new Setting(
                 key: 'maxLengthAlternative',
                 type: Setting::TYPE_INTEGER,
                 default: '125',
+                access: SettingAccess::Admin,
             ),
             'maxLengthDescription' => new Setting(
                 key: 'maxLengthDescription',
                 type: Setting::TYPE_INTEGER,
                 default: '255',
+                access: SettingAccess::Admin,
             ),
         ];
     }
