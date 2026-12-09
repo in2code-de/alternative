@@ -12,11 +12,6 @@ use In2code\Alternative\Utility\ConfigurationUtility;
 
 class SettingsService
 {
-    public const SOURCE_ENVIRONMENT = 'environment';
-    public const SOURCE_MODULE = 'module';
-    public const SOURCE_EXTENSION_CONFIGURATION = 'extensionConfiguration';
-    public const SOURCE_NONE = 'none';
-
     private const FORM_SETTINGS = 'settings';
     private const FORM_REMOVE_SECRETS = 'removeSecrets';
     private const FORM_EMPTY_OVERRIDES = 'emptyOverrides';
@@ -38,7 +33,7 @@ class SettingsService
         $moduleSettings = $this->settingsRepository->findAll();
         $rows = [];
         foreach ($this->getAccessibleSettings($access) as $setting) {
-            $moduleValue = $moduleSettings[$setting->key] ?? null;
+            $moduleValue = isset($moduleSettings[$setting->key]) ? (string)$moduleSettings[$setting->key] : null;
             $extensionConfigurationValue = ConfigurationUtility::getExtensionConfigurationByKey($setting->key);
             $isPassword = $setting->isPassword();
             $isEmptyOverride = $moduleValue === '';
@@ -51,12 +46,12 @@ class SettingsService
                 'value' => $isPassword ? '' : (string)$moduleValue,
                 'fallback' => $isPassword || $isEmptyOverride
                     ? ''
-                    : $this->getFallbackValue($setting, $extensionConfigurationValue),
+                    : $setting->getFallbackValue($extensionConfigurationValue),
                 'emptyOverridable' => $this->isEmptyOverridable($setting, $extensionConfigurationValue),
                 'emptyOverride' => $isEmptyOverride,
-                'source' => $this->getSource($setting, $moduleValue, $extensionConfigurationValue),
+                'source' => $setting->getSource($moduleValue, $extensionConfigurationValue)->value,
                 'maskedValue' => $isPassword
-                    ? $this->getMaskedEffectiveValue($setting, (string)$moduleValue ?: $extensionConfigurationValue)
+                    ? $this->getMaskedValue($setting->resolveValue($moduleValue, $extensionConfigurationValue))
                     : '',
             ];
         }
@@ -145,34 +140,8 @@ class SettingsService
         return $setting->allowsEmptyValue() && $extensionConfigurationValue !== '';
     }
 
-    /**
-     * "0" is a valid value (e.g. for booleans), so only an empty string falls back to the default
-     */
-    protected function getFallbackValue(Setting $setting, string $extensionConfigurationValue): string
+    protected function getMaskedValue(string $value): string
     {
-        $value = $extensionConfigurationValue;
-        if ($value === '') {
-            $value = $setting->default;
-        }
-        return $value;
-    }
-
-    protected function getSource(Setting $setting, ?string $moduleValue, string $extensionConfigurationValue): string
-    {
-        $source = self::SOURCE_NONE;
-        if ($setting->isLockedByEnvironment()) {
-            $source = self::SOURCE_ENVIRONMENT;
-        } elseif ($moduleValue !== null) {
-            $source = self::SOURCE_MODULE;
-        } elseif ($extensionConfigurationValue !== '') {
-            $source = self::SOURCE_EXTENSION_CONFIGURATION;
-        }
-        return $source;
-    }
-
-    protected function getMaskedEffectiveValue(Setting $setting, string $storedValue): string
-    {
-        $value = (string)getenv($setting->environmentVariable) ?: $storedValue;
         $masked = '';
         if (strlen($value) >= self::MINIMUM_SECRET_LENGTH_FOR_HINT) {
             $masked = self::MASK . substr($value, -self::VISIBLE_SECRET_CHARACTERS);

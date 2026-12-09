@@ -10,10 +10,6 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 abstract class AbstractRepository
 {
-    protected const DEFAULT_MAX_LENGTH_TITLE = 50;
-    protected const DEFAULT_MAX_LENGTH_ALTERNATIVE = 125;
-    protected const DEFAULT_MAX_LENGTH_DESCRIPTION = 255;
-
     protected string $requestMethod = 'POST';
 
     public function __construct(
@@ -79,15 +75,15 @@ abstract class AbstractRepository
     {
         $fields = [];
         if (ConfigurationUtility::getConfigurationByKey('setTitle') !== '0') {
-            $maxLength = (int)(ConfigurationUtility::getConfigurationByKey('maxLengthTitle') ?: self::DEFAULT_MAX_LENGTH_TITLE);
+            $maxLength = (int)ConfigurationUtility::getConfigurationByKey('maxLengthTitle');
             $fields['title'] = 'title (max ' . $maxLength . ' characters)';
         }
         if (ConfigurationUtility::getConfigurationByKey('setDescription') !== '0') {
-            $maxLength = (int)(ConfigurationUtility::getConfigurationByKey('maxLengthDescription') ?: self::DEFAULT_MAX_LENGTH_DESCRIPTION);
+            $maxLength = (int)ConfigurationUtility::getConfigurationByKey('maxLengthDescription');
             $fields['description'] = 'description (max ' . $maxLength . ' characters)';
         }
         if (ConfigurationUtility::getConfigurationByKey('setAlternative') !== '0') {
-            $maxLength = (int)(ConfigurationUtility::getConfigurationByKey('maxLengthAlternative') ?: self::DEFAULT_MAX_LENGTH_ALTERNATIVE);
+            $maxLength = (int)ConfigurationUtility::getConfigurationByKey('maxLengthAlternative');
             $fields['alternativeText'] = 'alternative text (max ' . $maxLength . ' characters)';
         }
         return $fields;

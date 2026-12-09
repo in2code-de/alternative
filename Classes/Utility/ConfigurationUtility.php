@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace In2code\Alternative\Utility;
 
 use In2code\Alternative\Domain\Repository\SettingsRepository;
+use In2code\Alternative\Domain\Settings\SettingsDefinition;
 use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
@@ -18,7 +19,9 @@ class ConfigurationUtility
 
     public static function getConfigurationByKey(string $key): string
     {
-        return self::getModuleSettingByKey($key) ?? self::getExtensionConfigurationByKey($key);
+        return GeneralUtility::makeInstance(SettingsDefinition::class)
+            ->getSettingByKey($key)
+            ->resolveValue(self::getModuleSettingByKey($key), self::getExtensionConfigurationByKey($key));
     }
 
     public static function getExtensionConfigurationByKey(string $key): string
@@ -29,17 +32,17 @@ class ConfigurationUtility
 
     public static function getApiKey(): string
     {
-        return getenv(self::ENVIRONMENT_API_KEY) ?: self::getConfigurationByKey('apiKey');
+        return self::getConfigurationByKey('apiKey');
     }
 
     public static function getModel(): string
     {
-        return getenv(self::ENVIRONMENT_GEMINI_MODEL) ?: self::getConfigurationByKey('geminiModel') ?: self::DEFAULT_GEMINI_MODEL;
+        return self::getConfigurationByKey('geminiModel');
     }
 
     public static function getThinkingLevel(): string
     {
-        return self::getConfigurationByKey('thinkingLevel') ?: self::DEFAULT_THINKING_LEVEL;
+        return self::getConfigurationByKey('thinkingLevel');
     }
 
     /**

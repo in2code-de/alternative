@@ -10,6 +10,15 @@ use In2code\Alternative\Utility\ConfigurationUtility;
 
 class SettingsDefinition
 {
+    public function getSettingByKey(string $key): Setting
+    {
+        $settings = array_filter(
+            $this->getSettings(),
+            static fn(Setting $setting): bool => $setting->key === $key
+        );
+        return reset($settings) ?: new Setting($key);
+    }
+
     /**
      * @return Setting[]
      */

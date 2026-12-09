@@ -49,7 +49,50 @@ final class Setting
 
     public function isLockedByEnvironment(): bool
     {
-        return $this->environmentVariable !== '' && (string)getenv($this->environmentVariable) !== '';
+        return $this->getEnvironmentValue() !== '';
+    }
+
+    public function getEnvironmentValue(): string
+    {
+        $value = '';
+        if ($this->environmentVariable !== '') {
+            $value = trim((string)getenv($this->environmentVariable));
+        }
+        if ($this->isValidValue($value) === false) {
+            $value = '';
+        }
+        return $value;
+    }
+
+    public function getSource(?string $moduleValue, string $extensionConfigurationValue): SettingSource
+    {
+        return match (true) {
+            $this->isLockedByEnvironment() => SettingSource::Environment,
+            $moduleValue !== null => SettingSource::Module,
+            $extensionConfigurationValue !== '' => SettingSource::ExtensionConfiguration,
+            default => SettingSource::Default,
+        };
+    }
+
+    public function resolveValue(?string $moduleValue, string $extensionConfigurationValue): string
+    {
+        return match ($this->getSource($moduleValue, $extensionConfigurationValue)) {
+            SettingSource::Environment => $this->getEnvironmentValue(),
+            SettingSource::Module => (string)$moduleValue,
+            default => $this->getFallbackValue($extensionConfigurationValue),
+        };
+    }
+
+    /**
+     * "0" is a valid value (e.g. for booleans), so only an empty string falls back to the default
+     */
+    public function getFallbackValue(string $extensionConfigurationValue): string
+    {
+        $value = $extensionConfigurationValue;
+        if ($value === '') {
+            $value = $this->default;
+        }
+        return $value;
     }
 
     public function isValidValue(string $value): bool
