@@ -67,8 +67,12 @@ its own submodule, so installing one or more of them results in one common "AI" 
   `ALTERNATIVE_PROMPT_PREFIX`) always win - the related fields are shown as locked then. Invalid values in environment
   variables are ignored.
 - Order of precedence: environment variable > backend module > Extension Manager configuration > default value
+- `thinkingLevel` is only sent to Gemini 3 and newer models (and to model aliases like `gemini-flash-latest`). For older
+  models the field is disabled in the module. Not every model supports every level (e.g. `minimal`), an unsupported
+  level leads to an error message from the API.
 - Access is granted per backend user group: allow the module "AI" and the submodule of this extension. The API key and file/folder paths can only be seen
   and changed by administrators, the stored API key is never sent back to the browser.
+  Settings that may cause costs (model, thinking level, prompt prefix, languages, field lengths and generated fields) can only be changed by administrators as well.
   The prompt prefix file can only be seen and changed by system maintainers.
 - Saving the settings requires the backend user to confirm the password (sudo mode, valid for all in2code AI
   extensions for 15 minutes). TYPO3 skips this confirmation in the Development context.
