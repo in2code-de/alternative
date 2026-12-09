@@ -29,6 +29,11 @@ class ConfigurationUtility
             ->resolveValue(self::getModuleSettingByKey($key), self::getExtensionConfigurationByKey($key));
     }
 
+    public static function isEnabled(string $key): bool
+    {
+        return self::getConfigurationByKey($key) === '1';
+    }
+
     public static function getExtensionConfigurationByKey(string $key): string
     {
         $configuration = GeneralUtility::makeInstance(ExtensionConfiguration::class)->get('alternative');

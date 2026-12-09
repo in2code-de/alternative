@@ -148,7 +148,7 @@ class AddFileButtonListener
     {
         return (($resource instanceof File && FileUtility::isImage($resource)) || $resource instanceof Folder)
             && $this->hasAccessToModule()
-            && ConfigurationUtility::getConfigurationByKey('showButtonInFileList') === '1';
+            && ConfigurationUtility::isEnabled('showButtonInFileList');
     }
 
     protected function hasAccessToModule(): bool

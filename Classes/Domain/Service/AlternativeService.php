@@ -86,15 +86,15 @@ class AlternativeService
     {
         $fields = [];
 
-        if (ConfigurationUtility::getConfigurationByKey('setTitle') === '1') {
+        if (ConfigurationUtility::isEnabled('setTitle')) {
             $fields['title'] = $labels['title'];
         }
 
-        if (ConfigurationUtility::getConfigurationByKey('setDescription') === '1') {
+        if (ConfigurationUtility::isEnabled('setDescription')) {
             $fields['description'] = $labels['description'];
         }
 
-        if (ConfigurationUtility::getConfigurationByKey('setAlternative') === '1') {
+        if (ConfigurationUtility::isEnabled('setAlternative')) {
             $fields['alternative'] = $labels['alternativeText'];
         }
 
@@ -183,8 +183,8 @@ class AlternativeService
         if ($this->enforce) {
             return true;
         }
-        return (ConfigurationUtility::getConfigurationByKey('setTitle') !== '1' || empty($properties['title'])) &&
-            (ConfigurationUtility::getConfigurationByKey('setDescription') !== '1' || empty($properties['description'])) &&
-            (ConfigurationUtility::getConfigurationByKey('setAlternative') !== '1' || empty($properties['alternative']));
+        return (ConfigurationUtility::isEnabled('setTitle') === false || empty($properties['title'])) &&
+            (ConfigurationUtility::isEnabled('setDescription') === false || empty($properties['description'])) &&
+            (ConfigurationUtility::isEnabled('setAlternative') === false || empty($properties['alternative']));
     }
 }

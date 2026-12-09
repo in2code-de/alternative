@@ -74,15 +74,15 @@ abstract class AbstractRepository
     protected function getFields(): array
     {
         $fields = [];
-        if (ConfigurationUtility::getConfigurationByKey('setTitle') !== '0') {
+        if (ConfigurationUtility::isEnabled('setTitle')) {
             $maxLength = (int)ConfigurationUtility::getConfigurationByKey('maxLengthTitle');
             $fields['title'] = 'title (max ' . $maxLength . ' characters)';
         }
-        if (ConfigurationUtility::getConfigurationByKey('setDescription') !== '0') {
+        if (ConfigurationUtility::isEnabled('setDescription')) {
             $maxLength = (int)ConfigurationUtility::getConfigurationByKey('maxLengthDescription');
             $fields['description'] = 'description (max ' . $maxLength . ' characters)';
         }
-        if (ConfigurationUtility::getConfigurationByKey('setAlternative') !== '0') {
+        if (ConfigurationUtility::isEnabled('setAlternative')) {
             $maxLength = (int)ConfigurationUtility::getConfigurationByKey('maxLengthAlternative');
             $fields['alternativeText'] = 'alternative text (max ' . $maxLength . ' characters)';
         }
