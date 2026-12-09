@@ -42,10 +42,12 @@ class SettingsDefinition
                 type: Setting::TYPE_SELECT,
                 default: ConfigurationUtility::DEFAULT_THINKING_LEVEL,
                 options: ConfigurationUtility::THINKING_LEVELS,
+                environmentVariable: ConfigurationUtility::ENVIRONMENT_THINKING_LEVEL,
             ),
             new Setting(
                 key: 'promptPrefix',
                 type: Setting::TYPE_TEXTAREA,
+                environmentVariable: ConfigurationUtility::ENVIRONMENT_PROMPT_PREFIX,
             ),
             new Setting(
                 key: 'promptPrefixFile',

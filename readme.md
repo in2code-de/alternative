@@ -47,6 +47,8 @@ Note: It's recommended to use ENV vars for in2code/alternative instead of saving
 ```
 GOOGLE_API_KEY=your_api_key_from_google
 GOOGLE_GEMINI_MODEL=gemini-2.5-pro:generateContent
+ALTERNATIVE_GEMINI_THINKING_LEVEL=low
+ALTERNATIVE_PROMPT_PREFIX="Use a neutral tone."
 ```
 
 ### Backend module "AI > Alternative"
@@ -61,8 +63,10 @@ its own submodule, so installing one or more of them results in one common "AI" 
 - Editable settings: `apiKey`, `geminiModel`, `thinkingLevel`, `promptPrefix` (a prompt prefix text, preferred over `promptPrefixFile`) and all settings from the Extension Manager configuration above
 - Values are stored in `sys_registry` (namespace `tx_alternative`) and overrule the Extension Manager configuration. Empty
   fields fall back to the Extension Manager configuration or the default value.
-- Environment variables (`GOOGLE_API_KEY`, `GOOGLE_GEMINI_MODEL`) always win - the related fields are shown as locked
-  then.
+- Environment variables (`GOOGLE_API_KEY`, `GOOGLE_GEMINI_MODEL`, `ALTERNATIVE_GEMINI_THINKING_LEVEL`,
+  `ALTERNATIVE_PROMPT_PREFIX`) always win - the related fields are shown as locked then. Invalid values in environment
+  variables are ignored.
+- Order of precedence: environment variable > backend module > Extension Manager configuration > default value
 - Access is granted per backend user group: allow the module "AI" and the submodule of this extension. The API key and file/folder paths can only be seen
   and changed by administrators, the stored API key is never sent back to the browser.
   The prompt prefix file can only be seen and changed by system maintainers.
