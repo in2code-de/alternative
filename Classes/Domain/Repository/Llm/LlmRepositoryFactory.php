@@ -15,19 +15,22 @@ use Psr\Container\ContainerInterface;
  */
 class LlmRepositoryFactory
 {
-    protected string $defaultRepositoryClass = GeminiRepository::class;
+    private const DEFAULT_REPOSITORY_CLASS = GeminiRepository::class;
 
     public function __construct(
         private readonly ContainerInterface $container,
     ) {
     }
 
+    public static function getRepositoryClass(): string
+    {
+        return $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['alternative']['llmRepositoryClass']
+            ?? self::DEFAULT_REPOSITORY_CLASS;
+    }
+
     public function create(): RepositoryInterface
     {
-        // Allow third-party extensions to override the LLM repository implementation
-        $repositoryClass = $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['alternative']['llmRepositoryClass']
-            ?? $this->defaultRepositoryClass;
-
+        $repositoryClass = self::getRepositoryClass();
         if (is_a($repositoryClass, RepositoryInterface::class, true) === false) {
             throw new ConfigurationException(
                 sprintf(

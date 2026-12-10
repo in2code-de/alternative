@@ -69,7 +69,8 @@ its own submodule, so installing one or more of them results in one common "AI" 
 - Order of precedence: environment variable > backend module > Extension Manager configuration > default value
 - `geminiModel` is chosen from a list of the models available for the API key, grouped by Flash-Lite, Flash and Pro.
   The list is loaded from the Gemini API and cached for one day. Without API key or if the list cannot be loaded, the
-  model identifier can be entered as text.
+  model identifier can be entered as text. With a custom provider, labels, environment variables and the model list come
+  from the provider (see [Custom LLM Integration](#custom-llm-integration-like-chatgpt-claude-mistral-etc)).
 - `thinkingLevel` is only sent to Gemini 3 and newer models (and to model aliases like `gemini-flash-latest`). For older
   models the field is disabled in the module. Not every model supports every level (e.g. `minimal`), an unsupported
   level leads to an error message from the API.
@@ -244,6 +245,55 @@ $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['alternative']['llmRepositoryClass']
 ```
 
 **Hint**: Don't forget to register your Repository in your Services.yaml and flush caches
+
+### Use the settings module with your provider
+
+The backend module works with every provider. Read the API key and the model in your repository with
+`ConfigurationUtility::getApiKey()` and `ConfigurationUtility::getModel()` (instead of `getenv()` as in the example
+above), then they can be maintained in the module. Implement the optional interfaces to describe your provider:
+
+- `In2code\Alternative\Domain\Repository\Llm\ProviderInterface` (static methods): the name shown in the labels (e.g. "Claude API key"),
+  the environment variables for API key and model, the default model and the settings your provider ignores
+  (e.g. `thinkingLevel`, they are disabled in the module)
+- `In2code\Alternative\Domain\Repository\Llm\ModelListProviderInterface`: return the available models for an API key, grouped
+  (`['Group' => ['model-id' => 'Label']]`), to offer a select box instead of a text field. The list is requested on
+  every call of the module, so cache it and use a short timeout
+
+```php
+class ClaudeRepository extends AbstractRepository implements RepositoryInterface, ProviderInterface
+{
+    public static function getProviderName(): string
+    {
+        return 'Claude';
+    }
+
+    public static function getApiKeyEnvironmentVariable(): string
+    {
+        return 'ANTHROPIC_API_KEY';
+    }
+
+    public static function getModelEnvironmentVariable(): string
+    {
+        return 'ANTHROPIC_MODEL';
+    }
+
+    public static function getDefaultModel(): string
+    {
+        return 'claude-haiku-4-5';
+    }
+
+    public static function getUnsupportedSettings(string $model): array
+    {
+        return ['thinkingLevel'];
+    }
+
+    // ...
+}
+```
+
+Without these interfaces the module shows neutral labels ("API key", "Model") and a text field for the model.
+API key and model are stored once per extension: after switching the provider, enter the key and the model of the new
+provider.
 
 ## Changelog and breaking changes
 

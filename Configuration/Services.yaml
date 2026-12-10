@@ -28,6 +28,6 @@ services:
   In2code\Alternative\Domain\Repository\SettingsRepository:
     public: true
 
-  In2code\Alternative\Domain\Service\ModelListService:
+  In2code\Alternative\Domain\Service\GeminiModelListService:
     arguments:
       $cache: '@cache.hash'

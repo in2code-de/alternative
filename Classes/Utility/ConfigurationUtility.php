@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace In2code\Alternative\Utility;
 
+use In2code\Alternative\Domain\Repository\Llm\GenericProvider;
+use In2code\Alternative\Domain\Repository\Llm\LlmRepositoryFactory;
+use In2code\Alternative\Domain\Repository\Llm\ProviderInterface;
 use In2code\Alternative\Domain\Repository\SettingsRepository;
 use In2code\Alternative\Domain\Settings\SettingsDefinition;
 use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
@@ -11,17 +14,11 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 class ConfigurationUtility
 {
-    public const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite:generateContent';
     public const DEFAULT_THINKING_LEVEL = 'minimal';
     public const THINKING_LEVELS = ['minimal', 'low', 'medium', 'high'];
-    public const ENVIRONMENT_API_KEY = 'GOOGLE_API_KEY';
-    public const ENVIRONMENT_GEMINI_MODEL = 'GOOGLE_GEMINI_MODEL';
     public const GENERATES_IMAGES = false;
     public const ENVIRONMENT_THINKING_LEVEL = 'ALTERNATIVE_GEMINI_THINKING_LEVEL';
     public const ENVIRONMENT_PROMPT_PREFIX = 'ALTERNATIVE_PROMPT_PREFIX';
-
-    private const PATTERN_MODEL_GENERATION = '~^gemini-(\d+)~';
-    private const MINIMUM_MODEL_GENERATION_WITH_THINKING_LEVEL = 3;
 
     private static ?SettingsDefinition $settingsDefinition = null;
 
@@ -58,13 +55,13 @@ class ConfigurationUtility
         return self::getConfigurationByKey('thinkingLevel');
     }
 
-    public static function isThinkingLevelSupported(): bool
+    /**
+     * @return class-string<ProviderInterface>
+     */
+    public static function getProviderClass(): string
     {
-        $isSupported = true;
-        if (preg_match(self::PATTERN_MODEL_GENERATION, self::getModel(), $matches) === 1) {
-            $isSupported = (int)$matches[1] >= self::MINIMUM_MODEL_GENERATION_WITH_THINKING_LEVEL;
-        }
-        return $isSupported;
+        $repositoryClass = LlmRepositoryFactory::getRepositoryClass();
+        return is_a($repositoryClass, ProviderInterface::class, true) ? $repositoryClass : GenericProvider::class;
     }
 
     protected static function getSettingsDefinition(): SettingsDefinition

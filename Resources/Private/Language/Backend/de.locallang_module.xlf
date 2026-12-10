@@ -28,28 +28,28 @@
 				<target state="translated">Einstellungen speichern</target>
 			</trans-unit>
 			<trans-unit id="setting.apiKey">
-				<source>Gemini API key</source>
-				<target state="translated">Gemini API-Key</target>
+				<source>API key</source>
+				<target state="translated">API-Key</target>
 			</trans-unit>
 			<trans-unit id="setting.apiKey.description">
-				<source>Only visible for administrators. Recommended: set the environment variable GOOGLE_API_KEY instead. Leave empty to keep the stored key.</source>
-				<target state="translated">Nur für Administratoren sichtbar. Empfohlen: stattdessen die Umgebungsvariable GOOGLE_API_KEY setzen. Leer lassen, um den gespeicherten Key zu behalten.</target>
+				<source>Only visible for administrators. Leave empty to keep the stored key.</source>
+				<target state="translated">Nur für Administratoren sichtbar. Leer lassen, um den gespeicherten Key zu behalten.</target>
 			</trans-unit>
 			<trans-unit id="setting.geminiModel">
-				<source>Gemini model</source>
-				<target state="translated">Gemini-Modell</target>
+				<source>Model</source>
+				<target state="translated">Modell</target>
 			</trans-unit>
 			<trans-unit id="setting.geminiModel.description">
-				<source>Models available for your API key, grouped by quality and price. If the list cannot be loaded, enter the model identifier including method, e.g. gemini-3.5-flash-lite:generateContent</source>
-				<target state="translated">Für Ihren API-Key verfügbare Modelle, gruppiert nach Qualität und Preis. Kann die Liste nicht geladen werden, die Modellbezeichnung inklusive Methode eintragen, z. B. gemini-3.5-flash-lite:generateContent</target>
+				<source>Models available for your API key. If no list is shown, enter the model identifier.</source>
+				<target state="translated">Für Ihren API-Key verfügbare Modelle. Wird keine Liste angezeigt, die Modellbezeichnung eintragen.</target>
 			</trans-unit>
 			<trans-unit id="setting.thinkingLevel">
 				<source>Thinking level</source>
 				<target state="translated">Thinking-Level</target>
 			</trans-unit>
 			<trans-unit id="setting.thinkingLevel.description">
-				<source>How much the model reasons before answering. Higher levels can improve quality but are slower and more expensive. Not sent to models older than Gemini 3, they use their own default.</source>
-				<target state="translated">Wie viel das Modell vor der Antwort „nachdenkt“. Höhere Stufen können die Qualität verbessern, sind aber langsamer und teurer. Wird nicht an Modelle vor Gemini 3 gesendet, diese nutzen ihre eigene Voreinstellung.</target>
+				<source>How much the model reasons before answering. Higher levels can improve quality but are slower and more expensive. Only used by models that support it.</source>
+				<target state="translated">Wie viel das Modell vor der Antwort „nachdenkt“. Höhere Stufen können die Qualität verbessern, sind aber langsamer und teurer. Wird nur bei Modellen verwendet, die das unterstützen.</target>
 			</trans-unit>
 			<trans-unit id="setting.promptPrefix">
 				<source>Prompt prefix (system prompt)</source>
@@ -218,6 +218,26 @@
 			<trans-unit id="message.invalid">
 				<source>Settings saved, but these values were invalid and have been ignored:</source>
 				<target state="translated">Einstellungen gespeichert, aber diese Werte waren ungültig und wurden ignoriert:</target>
+			</trans-unit>
+			<trans-unit id="setting.apiKey.provider">
+				<source>%s API key</source>
+				<target state="translated">%s API-Key</target>
+			</trans-unit>
+			<trans-unit id="setting.geminiModel.provider">
+				<source>%s model</source>
+				<target state="translated">%s-Modell</target>
+			</trans-unit>
+			<trans-unit id="secret.environmentRecommended">
+				<source>Recommended: set the environment variable %s instead.</source>
+				<target state="translated">Empfohlen: stattdessen die Umgebungsvariable %s setzen.</target>
+			</trans-unit>
+			<trans-unit id="model.hint.noApiKey">
+				<source>Save an API key first to choose from the available models.</source>
+				<target state="translated">Zuerst einen API-Key speichern, um aus den verfügbaren Modellen zu wählen.</target>
+			</trans-unit>
+			<trans-unit id="model.hint.notLoaded">
+				<source>The model list could not be loaded. Check the API key or enter the model identifier.</source>
+				<target state="translated">Die Modellliste konnte nicht geladen werden. API-Key prüfen oder die Modellbezeichnung eintragen.</target>
 			</trans-unit>
 		</body>
 	</file>

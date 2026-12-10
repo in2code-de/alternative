@@ -6,6 +6,8 @@ namespace In2code\Alternative\Domain\Service;
 
 use In2code\Alternative\Domain\Model\Setting;
 use In2code\Alternative\Domain\Model\SettingAccess;
+use In2code\Alternative\Domain\Repository\Llm\LlmRepositoryFactory;
+use In2code\Alternative\Domain\Repository\Llm\ModelListProviderInterface;
 use In2code\Alternative\Domain\Repository\SettingsRepository;
 use In2code\Alternative\Domain\Settings\SettingsDefinition;
 use In2code\Alternative\Utility\ConfigurationUtility;
@@ -18,11 +20,13 @@ class SettingsService
     private const MASK = '••••••••';
     private const VISIBLE_SECRET_CHARACTERS = 4;
     private const MINIMUM_SECRET_LENGTH_FOR_HINT = 12;
+    private const MODEL_LIST_HINT_NO_API_KEY = 'noApiKey';
+    private const MODEL_LIST_HINT_NOT_LOADED = 'notLoaded';
 
     public function __construct(
         private readonly SettingsDefinition $settingsDefinition,
         private readonly SettingsRepository $settingsRepository,
-        private readonly ModelListService $modelListService,
+        private readonly LlmRepositoryFactory $llmRepositoryFactory,
     ) {
     }
 
@@ -46,6 +50,7 @@ class SettingsService
                 'options' => $setting->options,
                 'modelGroups' => $modelGroups,
                 'valueInModelGroups' => $this->isInGroups((string)$moduleValue, $modelGroups),
+                'modelListHint' => $this->getModelListHint($setting, $modelGroups),
                 'environmentVariable' => $setting->environmentVariable,
                 'lockedByEnvironment' => $setting->isLockedByEnvironment(),
                 'unsupportedByModel' => in_array($setting->key, $keysUnsupportedByModel, true),
@@ -152,10 +157,36 @@ class SettingsService
     protected function getModelGroups(Setting $setting): array
     {
         $modelGroups = [];
-        if ($setting->type === Setting::TYPE_MODEL && $setting->isLockedByEnvironment() === false) {
-            $modelGroups = $this->modelListService->getGroupedModels();
+        $apiKey = $this->isModelListAvailable($setting) ? ConfigurationUtility::getApiKey() : '';
+        if ($apiKey !== '') {
+            try {
+                $repository = $this->llmRepositoryFactory->create();
+                if ($repository instanceof ModelListProviderInterface) {
+                    $modelGroups = $repository->getAvailableModels($apiKey);
+                }
+            } catch (\Throwable) {
+                // An unavailable model list falls back to the text field
+            }
         }
         return $modelGroups;
+    }
+
+    protected function isModelListAvailable(Setting $setting): bool
+    {
+        return $setting->type === Setting::TYPE_MODEL
+            && $setting->isLockedByEnvironment() === false
+            && is_a(LlmRepositoryFactory::getRepositoryClass(), ModelListProviderInterface::class, true);
+    }
+
+    protected function getModelListHint(Setting $setting, array $modelGroups): string
+    {
+        $hint = '';
+        if ($this->isModelListAvailable($setting) && $modelGroups === []) {
+            $hint = ConfigurationUtility::getApiKey() === ''
+                ? self::MODEL_LIST_HINT_NO_API_KEY
+                : self::MODEL_LIST_HINT_NOT_LOADED;
+        }
+        return $hint;
     }
 
     /**
@@ -163,7 +194,7 @@ class SettingsService
      */
     protected function isInGroups(string $value, array $groups): bool
     {
-        return array_key_exists($value, array_merge(...array_values($groups)));
+        return array_key_exists($value, array_replace([], ...array_values($groups)));
     }
 
     protected function getMaskedValue(string $value): string

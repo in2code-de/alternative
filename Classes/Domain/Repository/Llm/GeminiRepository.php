@@ -4,17 +4,30 @@ declare(strict_types=1);
 
 namespace In2code\Alternative\Domain\Repository\Llm;
 
+use In2code\Alternative\Domain\Service\GeminiModelListService;
 use In2code\Alternative\Exception\ApiException;
 use In2code\Alternative\Exception\ConfigurationException;
 use In2code\Alternative\Utility\ConfigurationUtility;
 use TYPO3\CMS\Core\Http\RequestFactory;
 use TYPO3\CMS\Core\Resource\File;
 
-class GeminiRepository extends AbstractRepository implements RepositoryInterface
+class GeminiRepository extends AbstractRepository implements
+    RepositoryInterface,
+    ProviderInterface,
+    ModelListProviderInterface
 {
+    private const PROVIDER_NAME = 'Gemini';
+    private const ENVIRONMENT_API_KEY = 'GOOGLE_API_KEY';
+    private const ENVIRONMENT_MODEL = 'GOOGLE_GEMINI_MODEL';
+    private const DEFAULT_MODEL = 'gemini-3.5-flash-lite:generateContent';
+    private const SETTING_THINKING_LEVEL = 'thinkingLevel';
+    private const PATTERN_MODEL_GENERATION = '~^gemini-(\d+)~';
+    private const MINIMUM_MODEL_GENERATION_WITH_THINKING_LEVEL = 3;
+
     private string $apiKey;
     private string $apiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/';
     private string $model;
+    private ?GeminiModelListService $modelListService = null;
 
     public function __construct(
         protected RequestFactory $requestFactory,
@@ -22,6 +35,49 @@ class GeminiRepository extends AbstractRepository implements RepositoryInterface
         parent::__construct($requestFactory);
         $this->apiKey = ConfigurationUtility::getApiKey();
         $this->model = ConfigurationUtility::getModel();
+    }
+
+    // Method injection keeps the constructor compatible for classes extending this repository
+    public function injectModelListService(GeminiModelListService $modelListService): void
+    {
+        $this->modelListService = $modelListService;
+    }
+
+    public static function getProviderName(): string
+    {
+        return self::PROVIDER_NAME;
+    }
+
+    public static function getApiKeyEnvironmentVariable(): string
+    {
+        return self::ENVIRONMENT_API_KEY;
+    }
+
+    public static function getModelEnvironmentVariable(): string
+    {
+        return self::ENVIRONMENT_MODEL;
+    }
+
+    public static function getDefaultModel(): string
+    {
+        return self::DEFAULT_MODEL;
+    }
+
+    public static function getUnsupportedSettings(string $model): array
+    {
+        $unsupportedSettings = [];
+        if (
+            preg_match(self::PATTERN_MODEL_GENERATION, $model, $matches) === 1
+            && (int)$matches[1] < self::MINIMUM_MODEL_GENERATION_WITH_THINKING_LEVEL
+        ) {
+            $unsupportedSettings[] = self::SETTING_THINKING_LEVEL;
+        }
+        return $unsupportedSettings;
+    }
+
+    public function getAvailableModels(string $apiKey): array
+    {
+        return $this->modelListService?->getGroupedModels($apiKey) ?? [];
     }
 
     public function checkApiKey(): void
@@ -62,7 +118,7 @@ class GeminiRepository extends AbstractRepository implements RepositoryInterface
                 ],
             ],
         ];
-        if (ConfigurationUtility::isThinkingLevelSupported()) {
+        if (in_array(self::SETTING_THINKING_LEVEL, static::getUnsupportedSettings($this->model), true) === false) {
             $payload['generationConfig']['thinkingConfig']['thinkingLevel'] = ConfigurationUtility::getThinkingLevel();
         }
         $additionalOptions = [

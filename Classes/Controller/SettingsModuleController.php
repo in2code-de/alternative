@@ -41,6 +41,7 @@ class SettingsModuleController
             'settings' => $this->settingsService->getSettingsForView($this->getAccess()),
             'saveUri' => (string)$this->uriBuilder->buildUriFromRoute(self::MODULE_IDENTIFIER . '.save'),
             'model' => ConfigurationUtility::getModel(),
+            'providerName' => ConfigurationUtility::getProviderClass()::getProviderName(),
         ]);
         return $view->renderResponse('SettingsModule/Index');
     }

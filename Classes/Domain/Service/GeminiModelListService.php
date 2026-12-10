@@ -8,7 +8,7 @@ use In2code\Alternative\Utility\ConfigurationUtility;
 use TYPO3\CMS\Core\Cache\Frontend\FrontendInterface;
 use TYPO3\CMS\Core\Http\RequestFactory;
 
-class ModelListService
+class GeminiModelListService
 {
     public const GROUP_LATEST = 'latest';
     public const GROUP_FLASH_LITE = 'flashLite';
@@ -43,9 +43,8 @@ class ModelListService
     /**
      * @return array<string, array<string, string>> group => [model value => label]
      */
-    public function getGroupedModels(): array
+    public function getGroupedModels(string $apiKey): array
     {
-        $apiKey = ConfigurationUtility::getApiKey();
         $groupedModels = [];
         if ($apiKey !== '') {
             $groupedModels = $this->groupModels($this->getAvailableModels($apiKey));
