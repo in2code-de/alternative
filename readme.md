@@ -218,6 +218,7 @@ $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['alternative']['llmRepositoryClass']
 
 | Version   | Date       | State   | Description                                                                                                                                                                                              |
 |-----------|------------|---------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 6.0.1     | 2026-12-14 | Bugfix  | Do not nest the media module in TYPO3 14 backend menu (file list button module is now hidden below "web")                                                                                                |
 | 6.0.0     | 2026-11-02 | Task    | Harden alt-text generation for images in folders for TYPO3 13 and 14, small improvements in showing error messages                                                                                       |
 | 5.1.0     | 2026-08-20 | Feature | Allow metadata generation for images in a whole folder, update default gemini model, set thinkingLevel for Gemini 3.x, various bugfixes (field filtering, non-image file filtering, bulk error handling) |
 | 5.0.0     | 2026-07-05 | Feature | Make gemini model overwriteable via ENV or extension settings                                                                                                                                            |
