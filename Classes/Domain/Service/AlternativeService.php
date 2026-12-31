@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace In2code\Alternative\Domain\Service;
 
 use In2code\Alternative\Domain\Repository\Llm\RepositoryInterface;
+use In2code\Alternative\Exception\TranslationException;
 use In2code\Alternative\Utility\ConfigurationUtility;
 use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
+use TYPO3\CMS\Core\DataHandling\DataHandler;
 use TYPO3\CMS\Core\Resource\File;
 use TYPO3\CMS\Core\Site\SiteFinder;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
@@ -40,8 +42,9 @@ class AlternativeService
                 if ($languageId === 0) {
                     $this->updateMetadata((int)$properties['uid'], $labels);
                 } else {
-                    $translation = $this->getOrCreateTranslation((int)$properties['uid'], $languageId, $image->getUid());
-                    $this->updateMetadata($translation['uid'], $labels);
+                    $translation = $this->findTranslation((int)$properties['uid'], $languageId)
+                        ?? $this->localize((int)$properties['uid'], $languageId);
+                    $this->updateMetadata((int)$translation['uid'], $labels);
                 }
             }
             $changed = true;
@@ -58,8 +61,8 @@ class AlternativeService
                     $languagesToUpdate[$languageId] = $languageCode;
                 }
             } else {
-                $translation = $this->getOrCreateTranslation((int)$properties['uid'], $languageId, $image->getUid());
-                if ($this->shouldUpdate($translation)) {
+                $translation = $this->findTranslation((int)$properties['uid'], $languageId);
+                if ($translation === null || $this->shouldUpdate($translation)) {
                     $languagesToUpdate[$languageId] = $languageCode;
                 }
             }
@@ -101,7 +104,7 @@ class AlternativeService
         return $fields;
     }
 
-    protected function getOrCreateTranslation(int $metadataUid, int $languageUid, int $fileUid): array
+    protected function findTranslation(int $metadataUid, int $languageUid): ?array
     {
         $queryBuilder = GeneralUtility::makeInstance(ConnectionPool::class)->getQueryBuilderForTable(self::TABLE);
         $translation = $queryBuilder
@@ -119,26 +122,28 @@ class AlternativeService
             )
             ->executeQuery()
             ->fetchAssociative();
-        if ($translation !== false) {
-            return $translation;
-        }
-        return $this->createTranslation($metadataUid, $languageUid, $fileUid);
+        return $translation === false ? null : $translation;
     }
 
-    protected function createTranslation(int $metadataUid, int $languageUid, int $fileUid): array
+    /**
+     * @throws TranslationException
+     */
+    protected function localize(int $metadataUid, int $languageUid): array
     {
-        $connection = GeneralUtility::makeInstance(ConnectionPool::class)->getConnectionForTable(self::TABLE);
-        $data = [
-            'file' => $fileUid,
-            'sys_language_uid' => $languageUid,
-            'l10n_parent' => $metadataUid,
-            'pid' => 0,
-            'crdate' => time(),
-            'tstamp' => time(),
-        ];
-        $connection->insert(self::TABLE, $data);
-        $data['uid'] = (int)$connection->lastInsertId();
-        return $data;
+        $dataHandler = GeneralUtility::makeInstance(DataHandler::class);
+        $dataHandler->start([], [self::TABLE => [$metadataUid => ['localize' => $languageUid]]]);
+        $dataHandler->process_cmdmap();
+        if ($dataHandler->errorLog !== []) {
+            throw new TranslationException(
+                'Localizing ' . self::TABLE . ':' . $metadataUid . ' to language ' . $languageUid . ' failed: '
+                . implode(' ', $dataHandler->errorLog),
+                1798702180
+            );
+        }
+        return $this->findTranslation($metadataUid, $languageUid) ?? throw new TranslationException(
+            'No translation of ' . self::TABLE . ':' . $metadataUid . ' in language ' . $languageUid . ' found after localizing',
+            1798702181
+        );
     }
 
     /**
