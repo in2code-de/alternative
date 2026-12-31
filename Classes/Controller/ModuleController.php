@@ -7,6 +7,7 @@ namespace In2code\Alternative\Controller;
 use In2code\Alternative\Domain\Service\AlternativeService;
 use In2code\Alternative\Exception\ApiException;
 use In2code\Alternative\Exception\ConfigurationException;
+use In2code\Alternative\Exception\TranslationException;
 use In2code\Alternative\Utility\FileUtility;
 use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Backend\Routing\UriBuilder;
@@ -103,7 +104,7 @@ class ModuleController extends ActionController
         $result = false;
         try {
             $result = $this->alternativeService->setImageMetadata($file, false);
-        } catch (ApiException|ConfigurationException $exception) {
+        } catch (ApiException|ConfigurationException|TranslationException $exception) {
             $this->errorMessages[$exception->getMessage()] = $exception->getMessage();
         }
         return $result;

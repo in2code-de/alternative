@@ -11,6 +11,7 @@ use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
+use TYPO3\CMS\Core\Core\Bootstrap;
 
 #[AsCommand(
     'alternative:set',
@@ -34,6 +35,7 @@ class SetCommand extends Command
 
     public function execute(InputInterface $input, OutputInterface $output): int
     {
+        Bootstrap::initializeBackendAuthentication();
         $count = $this->alternativeQueueService->set(
             $input->getArgument('combindedIdentifier'),
             $input->getArgument('enforce') === '1',
